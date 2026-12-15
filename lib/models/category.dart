@@ -11,7 +11,7 @@
 //   });
 // }
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Category {
   final String id;
@@ -24,4 +24,3 @@ class Category {
     this.color = Colors.orange,
   });
 }
-
