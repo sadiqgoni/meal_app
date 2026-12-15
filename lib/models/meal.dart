@@ -44,17 +44,22 @@
 //   });
 // }
 
-
 enum Complexity {
-  Simple,
-  Challenging,
-  Hard,
+  simple('Simple'),
+  challenging('Challenging'),
+  hard('Hard');
+
+  const Complexity(this.label);
+  final String label;
 }
 
 enum Affordability {
-  Affordable,
-  Pricey,
-  Luxurious,
+  affordable('\$'),
+  pricey('\$\$'),
+  luxurious('\$\$\$');
+
+  const Affordability(this.label);
+  final String label;
 }
 
 class Meal {
@@ -87,5 +92,17 @@ class Meal {
     required this.isVegan,
     required this.isVegetarian,
   });
-}
 
+  /// Short dietary labels, most specific first.
+  List<String> get dietTags => [
+        if (isVegan) 'Vegan' else if (isVegetarian) 'Vegetarian',
+        if (isGlutenFree) 'Gluten-free',
+        if (isLactoseFree) 'Lactose-free',
+      ];
+
+  String get durationLabel {
+    if (duration < 60) return '$duration min';
+    final h = duration ~/ 60, m = duration % 60;
+    return m == 0 ? '$h h' : '$h h $m min';
+  }
+}
